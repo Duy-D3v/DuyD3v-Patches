@@ -6,10 +6,7 @@
 package app.fakh.patches.smartlife
 
 import app.fakh.patches.shared.register
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_BARDI
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_KRISBOW
 import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_SMARTLIFE
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_TUYA_SMART
 import app.fakh.patches.smartlife.shared.Constants.DARK_PANELS
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -58,7 +55,7 @@ val darkPanelsPatch = patch(
         "mode, using Android's automatic dark theme. It stays off until its switch in Settings is turned on.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART, COMPATIBILITY_BARDI, COMPATIBILITY_KRISBOW)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Theme")
     extendWith("extensions/extension.mpe")
     dependsOn(forceDarkThemePatch, settingsSwitchesPatch)

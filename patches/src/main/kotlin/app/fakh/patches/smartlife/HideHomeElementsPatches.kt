@@ -5,10 +5,7 @@
 
 package app.fakh.patches.smartlife
 
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_BARDI
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_KRISBOW
 import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_SMARTLIFE
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_TUYA_SMART
 import app.fakh.patches.smartlife.shared.Constants.HIDE_ADS
 import app.fakh.patches.smartlife.shared.Constants.HIDE_AI_BAR
 import app.fakh.patches.smartlife.shared.Constants.HIDE_AI_WEB
@@ -63,7 +60,7 @@ val signatureSpoofPatch = patch(
         "integrity check rejects, so without this it closes a few seconds after it opens.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART, COMPATIBILITY_BARDI, COMPATIBILITY_KRISBOW)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Feature")
     extendWith("extensions/extension.mpe")
 
@@ -139,7 +136,7 @@ val hideRewardsHubPatch = patch(
     description = "Removes the \"Rewards Hub\" row and its banner from the Me tab.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     extendWith("extensions/extension.mpe")
     dependsOn(switchRow(HIDE_REWARDS), settingsSwitchesPatch)
@@ -243,7 +240,7 @@ val hideMyOrdersPatch = patch(
     description = "Removes the \"My Orders\" row from the Me tab.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     extendWith("extensions/extension.mpe")
     dependsOn(customRowFilterPatch, switchRow(HIDE_ORDERS), settingsSwitchesPatch)
@@ -257,7 +254,7 @@ val hideTuyaAiWebPatch = patch(
     description = "Removes the \"Tuya AI Web Version\" row from the Me tab.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     extendWith("extensions/extension.mpe")
     dependsOn(customRowFilterPatch, switchRow(HIDE_AI_WEB), settingsSwitchesPatch)
@@ -279,7 +276,7 @@ val hidePlusButtonPatch = patch(
     description = "Removes the \"Plus\" pill from the home header.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     extendWith("extensions/extension.mpe")
     dependsOn(switchRow(HIDE_PLUS), settingsSwitchesPatch)
@@ -302,7 +299,7 @@ val hideRecommendedForYouPatch = patch(
     description = "Removes the \"Recommended for You\" section and its cards (AI Notes and the rest) from the home screen.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     extendWith("extensions/extension.mpe")
     dependsOn(switchRow(HIDE_RECOMMENDED), settingsSwitchesPatch)
@@ -332,7 +329,7 @@ val hideAiAskBarPatch = patch(
     description = "Removes the \"How can I help?\" Tuya AI bar above the navigation bar and at the bottom of device panels.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     extendWith("extensions/extension.mpe")
     dependsOn(switchRow(HIDE_AI_BAR), settingsSwitchesPatch)
@@ -376,7 +373,7 @@ val hideExploreTabPatch = patch(
     description = "Removes the Explore tab from the navigation bar.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     dependsOn(tabFilterPatch, switchRow(HIDE_EXPLORE), settingsSwitchesPatch)
 }
@@ -421,7 +418,7 @@ val hideAdsPatch = patch(
     description = "Removes the Google ad banners and ad rows the app shows, such as the one above the Me menu.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Privacy")
     extendWith("extensions/extension.mpe")
     dependsOn(switchRow(HIDE_ADS), settingsSwitchesPatch)

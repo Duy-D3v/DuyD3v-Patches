@@ -6,19 +6,13 @@
 package app.fakh.patches.smartlife
 
 import app.fakh.patches.shared.register
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_BARDI
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_KRISBOW
 import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_SMARTLIFE
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_TUYA_SMART
 import app.fakh.patches.smartlife.shared.Constants.HIDE_NEARBY_POPUP
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefForEach
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -43,8 +37,6 @@ private object OpenDeviceFingerprint : Fingerprint(
         methodCall(definingClass = PANEL_CALLER, name = "goPanel"),
     ),
 )
-
-private const val DEVICE_CLICK_BLOCK = "Lcom/thingclips/smart/device/list/block/DeviceClickBlock;"
 
 private const val NEARBY_DESCRIPTION = "Removes the \"Access to Nearby Devices\" popup that comes up when you open a device, and opens " +
     "the panel without asking for the permission. It stays off until its switch in Settings is turned on."
@@ -73,7 +65,7 @@ val hideNearbyDevicesPopupPatch = patch(
     description = NEARBY_DESCRIPTION,
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Layout")
     dependsOn(settingsSwitchesPatch)
 
@@ -83,41 +75,3 @@ val hideNearbyDevicesPopupPatch = patch(
     }
 }
 
-/**
- * BARDI and SYNC by Krisbow keep the permission check in LocationPermissionUtils, so the home screen's two device
- * openers in DeviceClickBlock are found by their goPanel call and the LocationPermissionUtils call before it.
- */
-@Suppress("unused")
-val bardiHideNearbyDevicesPopupPatch = patch(
-    name = "Hide Nearby Devices popup",
-    description = NEARBY_DESCRIPTION,
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_BARDI, COMPATIBILITY_KRISBOW)
-    category("Layout")
-    dependsOn(settingsSwitchesPatch)
-
-    execute {
-        register(HIDE_NEARBY_POPUP)
-
-        var patched = 0
-        classDefForEach { classDef ->
-            if (classDef.type != DEVICE_CLICK_BLOCK) return@classDefForEach
-            mutableClassDefBy(classDef).methods
-                .filter { method ->
-                    val calls = method.implementation?.instructions
-                        ?.mapNotNull { (it as? ReferenceInstruction)?.reference as? MethodReference }.orEmpty()
-                    method.returnType == "V" && method.parameterTypes.size == 2 &&
-                        method.parameterTypes[1] == "Lcom/thingclips/smart/sdk/bean/DeviceBean;" &&
-                        calls.any { it.definingClass.endsWith("/LocationPermissionUtils;") } &&
-                        calls.any { it.name == "goPanel" }
-                }
-                .forEach {
-                    it.skipNearbyCheck()
-                    patched++
-                }
-        }
-        // One opener for a device that needs location as well, one for a device that only needs nearby devices.
-        if (patched != 2) throw PatchException("Nearby Devices popup: expected 2 device openers, found $patched")
-    }
-}

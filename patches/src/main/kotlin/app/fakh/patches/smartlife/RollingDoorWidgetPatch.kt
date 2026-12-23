@@ -6,10 +6,7 @@
 package app.fakh.patches.smartlife
 
 import app.fakh.patches.shared.register
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_BARDI
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_KRISBOW
 import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_SMARTLIFE
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_TUYA_SMART
 import app.fakh.patches.smartlife.shared.Constants.ROLLING_DOOR_WIDGET
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
@@ -49,7 +46,7 @@ val rollingDoorWidgetPatch = patch(
     description = "Adds a 3-button Home & Lock Screen widget (Close / Pause / Open) and Android Lock Screen Device Controls for rolling doors that execute silently in the background without opening Smart Life.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART, COMPATIBILITY_BARDI, COMPATIBILITY_KRISBOW)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Feature")
     extendWith("extensions/extension.mpe")
     dependsOn(settingsSwitchesPatch)

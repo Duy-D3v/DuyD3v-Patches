@@ -8,9 +8,7 @@ package app.fakh.patches.smartlife
 import app.fakh.patches.shared.gms.gmsCoreSupportResourcePatch
 import app.fakh.patches.shared.gms.redirectToGmsCore
 import app.fakh.patches.shared.offOnMount
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_BARDI
 import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_SMARTLIFE
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_TUYA_SMART
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
@@ -23,8 +21,6 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 /** SHA-1 of each app's signing certificate, which GmsCore presents to Google in place of the patched app's. */
 private val SIGNATURES = mapOf(
     "com.tuya.smartlife" to "94dbfb934543ca1477b440add47566d757fd25ef",
-    "com.tuya.smart" to "7ef97f90295755b6bde1566394a3f64b00b72324",
-    "com.bardi.smart.home" to "980bfb73de90519784a20630720d4716ae90884a",
 )
 
 /**
@@ -53,7 +49,7 @@ val gmsCoreSupportPatch = patch(
         "services. Needs microG RE installed and signed in to a Google account.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART, COMPATIBILITY_BARDI)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Feature")
     availability(offOnMount)
     extendWith("extensions/extension.mpe")

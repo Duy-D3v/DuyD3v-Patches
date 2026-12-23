@@ -3,7 +3,7 @@ group = "duyd3v"
 patches {
     about {
         name = "DuyD3v Patches"
-        description = "Patches for use with Morphe by Duy-D3v (Key Mapper, Smart Life / Tuya Smart + Rolling Door Widget)"
+        description = "Patches for use with Morphe by Duy-D3v (Key Mapper, Smart Life + Rolling Door Widget)"
         source = "https://github.com/Duy-D3v/DuyD3v-Patches"
         author = "Duy-D3v"
         contact = "na"

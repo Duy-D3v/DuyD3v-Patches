@@ -5,11 +5,7 @@
 
 package app.fakh.patches.smartlife
 
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_BARDI
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_KRISBOW
 import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_SMARTLIFE
-import app.fakh.patches.smartlife.shared.Constants.COMPATIBILITY_TUYA_SMART
-import app.fakh.patches.shared.facebookAppEventsPatch
 import app.fakh.patches.shared.firebase.firebaseManifestPatch
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -122,7 +118,7 @@ val disableAnalyticsPatch = patch(
     description = "Turns off analytics and tracking.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_SMARTLIFE, COMPATIBILITY_TUYA_SMART)
+    compatibleWith(COMPATIBILITY_SMARTLIFE)
     category("Privacy")
     dependsOn(firebaseManifestPatch(), tuyaStatisticsPatch)
 
@@ -151,24 +147,3 @@ val disableAnalyticsPatch = patch(
     }
 }
 
-@Suppress("unused")
-val bardiDisableAnalyticsPatch = patch(
-    name = "Disable analytics",
-    description = "Turns off Firebase, Facebook App Events and Tuya usage statistics.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_BARDI)
-    category("Privacy")
-    dependsOn(firebaseManifestPatch(), tuyaStatisticsPatch, facebookAppEventsPatch)
-}
-
-@Suppress("unused")
-val krisbowDisableAnalyticsPatch = patch(
-    name = "Disable analytics",
-    description = "Turns off Firebase and Tuya usage statistics.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_KRISBOW)
-    category("Privacy")
-    dependsOn(firebaseManifestPatch(), tuyaStatisticsPatch)
-}
