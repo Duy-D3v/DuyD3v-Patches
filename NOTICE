@@ -19,3 +19,12 @@ provided that such references:
 - Are accurate, factual, and non-misleading;
 - Do not suggest authorship by the Morphe project; and
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
+
+Third-Party Attributions (GPL-3.0-only)
+---------------------------------------
+
+The Smart Life / Tuya Smart / BARDI / SYNC by Krisbow patches and shared
+extension utilities in `app.fakh.*` are derived from `amfakh/fakh-patches`
+(https://github.com/amfakh/fakh-patches), licensed under GPL-3.0-only, with
+additional Rolling Door background widget and Lock Screen Device Controls
+patches by Duy-D3v.
