@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/Duy-D3v/DuyD3v-Patches/compare/v1.1.0...v1.1.1) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* **smartlife:** keep only Smart Life, remove Tuya Smart, BARDI and Krisbow ([033073f](https://github.com/Duy-D3v/DuyD3v-Patches/commit/033073fdeb85843c2fe746f26ca7db8a56cb2147))
+
 ## [1.1.0](https://github.com/Duy-D3v/DuyD3v-Patches/compare/v1.0.0...v1.1.0) (2026-12-23)
 
 ### 🐛 Bug Fixes
