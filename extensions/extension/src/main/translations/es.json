@@ -415,5 +415,8 @@
   "Adds places from Google to search. Needs Google Maps as the map and a key that allows Places API (New).": "Añade lugares de Google a la búsqueda. Necesita Google Maps como mapa y una clave que permita Places API (New).",
   "Adds places from OpenStreetMap contributors to search. What you type and your approximate location go to photon.komoot.io.": "Muestra lugares de los colaboradores de OpenStreetMap en la búsqueda. Envía lo que escribes y tu ubicación aproximada a photon.komoot.io.",
   "How to get and restrict an API key": "Cómo obtener y restringir una clave de API",
-  "Show API key": "Mostrar clave de API"
+  "Show API key": "Mostrar clave de API",
+  "Widget": "Widget",
+  "Rolling Door Widget": "Widget de puerta enrollable",
+  "Control your rolling door (Close / Pause / Open) from Home or Lock Screen without opening Smart Life.": "Controla tu puerta enrollable (Cerrar / Pausar / Abrir) desde la pantalla de inicio o bloqueo sin abrir Smart Life."
 }

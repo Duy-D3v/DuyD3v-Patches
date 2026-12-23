@@ -415,5 +415,8 @@
   "Adds places from Google to search. Needs Google Maps as the map and a key that allows Places API (New).": "Aramaya Google'daki yerleri ekler. Harita olarak Google Haritalar ve Places API (New) izni olan bir anahtar gerekir.",
   "Adds places from OpenStreetMap contributors to search. What you type and your approximate location go to photon.komoot.io.": "Aramada OpenStreetMap katkıda bulunanlarının yerlerini gösterir. Yazdıklarınızı ve yaklaşık konumunuzu photon.komoot.io adresine gönderir.",
   "How to get and restrict an API key": "API anahtarı nasıl alınır ve sınırlandırılır",
-  "Show API key": "API anahtarını göster"
+  "Show API key": "API anahtarını göster",
+  "Widget": "Widget",
+  "Rolling Door Widget": "Panjur Widget'ı",
+  "Control your rolling door (Close / Pause / Open) from Home or Lock Screen without opening Smart Life.": "Smart Life'ı açmadan Ana veya Kilit Ekranından panjurunuzu (Kapat / Duraklat / Aç) kontrol edin."
 }

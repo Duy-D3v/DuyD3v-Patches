@@ -415,5 +415,8 @@
   "Adds places from Google to search. Needs Google Maps as the map and a key that allows Places API (New).": "Thêm địa điểm từ Google vào tìm kiếm. Cần dùng bản đồ Google Maps và khóa cho phép Places API (New).",
   "Adds places from OpenStreetMap contributors to search. What you type and your approximate location go to photon.komoot.io.": "Hiển thị địa điểm từ cộng đồng OpenStreetMap trong tìm kiếm. Gửi nội dung bạn nhập và vị trí gần đúng của bạn đến photon.komoot.io.",
   "How to get and restrict an API key": "Cách lấy và giới hạn khóa API",
-  "Show API key": "Hiện khóa API"
+  "Show API key": "Hiện khóa API",
+  "Widget": "Widget",
+  "Rolling Door Widget": "Widget Cửa Cuốn",
+  "Control your rolling door (Close / Pause / Open) from Home or Lock Screen without opening Smart Life.": "Điều khiển cửa cuốn (Đóng / Dừng / Mở) trực tiếp từ màn hình chính hoặc màn hình khoá không cần mở Smart Life."
 }

@@ -415,5 +415,8 @@
   "Adds places from Google to search. Needs Google Maps as the map and a key that allows Places API (New).": "検索に Google の場所を追加します。地図を Google マップにし、Places API (New) を許可したキーが必要です。",
   "Adds places from OpenStreetMap contributors to search. What you type and your approximate location go to photon.komoot.io.": "検索に OpenStreetMap 協力者による場所を表示します。入力した内容とおおよその位置情報を photon.komoot.io に送信します。",
   "How to get and restrict an API key": "API キーの取得と制限の方法",
-  "Show API key": "API キーを表示"
+  "Show API key": "API キーを表示",
+  "Widget": "ウィジェット",
+  "Rolling Door Widget": "シャッターウィジェット",
+  "Control your rolling door (Close / Pause / Open) from Home or Lock Screen without opening Smart Life.": "Smart Lifeを開かずにホーム画面やロック画面からシャッター（閉・停止・開）を操作します。"
 }

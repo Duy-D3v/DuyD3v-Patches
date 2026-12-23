@@ -415,5 +415,8 @@
   "Adds places from Google to search. Needs Google Maps as the map and a key that allows Places API (New).": "Добавляет в поиск места из Google. Нужны карта Google и ключ с разрешённым Places API (New).",
   "Adds places from OpenStreetMap contributors to search. What you type and your approximate location go to photon.komoot.io.": "Показывает в поиске места от участников OpenStreetMap. Отправляет вводимый текст и ваше примерное местоположение на photon.komoot.io.",
   "How to get and restrict an API key": "Как получить и ограничить ключ API",
-  "Show API key": "Показать ключ API"
+  "Show API key": "Показать ключ API",
+  "Widget": "Виджет",
+  "Rolling Door Widget": "Виджет рольставней",
+  "Control your rolling door (Close / Pause / Open) from Home or Lock Screen without opening Smart Life.": "Управляйте рольставнями (Закрыть / Пауза / Открыть) с главного экрана или экрана блокировки без открытия Smart Life."
 }

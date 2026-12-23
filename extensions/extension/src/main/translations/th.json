@@ -415,5 +415,8 @@
   "Adds places from Google to search. Needs Google Maps as the map and a key that allows Places API (New).": "เพิ่มสถานที่จาก Google ในการค้นหา ต้องใช้แผนที่ Google Maps และคีย์ที่อนุญาต Places API (New)",
   "Adds places from OpenStreetMap contributors to search. What you type and your approximate location go to photon.komoot.io.": "แสดงสถานที่จากผู้ร่วมให้ข้อมูล OpenStreetMap ในการค้นหา ส่งข้อความที่คุณพิมพ์และตำแหน่งโดยประมาณของคุณไปยัง photon.komoot.io",
   "How to get and restrict an API key": "วิธีรับและจำกัดคีย์ API",
-  "Show API key": "แสดงคีย์ API"
+  "Show API key": "แสดงคีย์ API",
+  "Widget": "วิดเจ็ต",
+  "Rolling Door Widget": "วิดเจ็ตประตูม้วน",
+  "Control your rolling door (Close / Pause / Open) from Home or Lock Screen without opening Smart Life.": "ควบคุมประตูม้วน (ปิด / หยุด / เปิด) จากหน้าจอหลักหรือหน้าจอล็อกโดยไม่ต้องเปิด Smart Life"
 }
